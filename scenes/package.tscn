@@ -1,0 +1,29 @@
+[gd_scene load_steps=5 format=3 uid="uid://bpackage0001"]
+
+[ext_resource type="Script" path="res://scripts/package.gd" id="1_package"]
+
+[sub_resource type="BoxShape3D" id="BoxShape_pkg"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pkg"]
+size = Vector3(0.6, 0.6, 0.6)
+
+[sub_resource type="StandardMaterial3D" id="PkgMat"]
+albedo_color = Color(1, 0.85, 0.2, 1)
+
+[node name="Package" type="StaticBody3D"]
+script = ExtResource("1_package")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape_pkg")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_pkg")
+material_override = SubResource("PkgMat")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+billboard = 1
+text = "PICKUP"
+font_size = 32
+outline_size = 8

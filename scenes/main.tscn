@@ -1,0 +1,127 @@
+[gd_scene load_steps=13 format=3 uid="uid://bmain0000000001"]
+
+[ext_resource type="Script" path="res://scripts/main.gd" id="1_main"]
+[ext_resource type="PackedScene" uid="uid://bplayer00001" path="res://scenes/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" uid="uid://bpackage0001" path="res://scenes/package.tscn" id="3_package"]
+[ext_resource type="PackedScene" uid="uid://bdest00000001" path="res://scenes/destination.tscn" id="4_dest"]
+[ext_resource type="PackedScene" uid="uid://bhud000000001" path="res://scenes/hud.tscn" id="5_hud"]
+
+[sub_resource type="ProceduralSkyMaterial" id="Sky_1"]
+sky_horizon_color = Color(0.64625, 0.65625, 0.67125, 1)
+ground_horizon_color = Color(0.64625, 0.65625, 0.67125, 1)
+
+[sub_resource type="Sky" id="Sky_2"]
+sky_material = SubResource("Sky_1")
+
+[sub_resource type="Environment" id="Env_1"]
+background_mode = 2
+sky = SubResource("Sky_2")
+ambient_light_source = 3
+tonemap_mode = 2
+
+[sub_resource type="BoxShape3D" id="GroundShape"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="BoxMesh" id="GroundMesh"]
+size = Vector3(80, 1, 80)
+
+[sub_resource type="StandardMaterial3D" id="GroundMat"]
+albedo_color = Color(0.35, 0.55, 0.35, 1)
+
+[sub_resource type="StandardMaterial3D" id="WallMat"]
+albedo_color = Color(0.7, 0.7, 0.75, 1)
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Env_1")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707107, -0.5, 0.5, 0, 0.707107, 0.707107, -0.707107, -0.5, 0.5, 0, 10, 0)
+shadow_enabled = true
+
+[node name="Ground" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+shape = SubResource("GroundShape")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("GroundMesh")
+material_override = SubResource("GroundMat")
+
+[node name="Walls" type="Node3D" parent="."]
+
+[node name="Wall1" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 1.5, 0)
+
+[node name="Col" type="CollisionShape3D" parent="Walls/Wall1"]
+shape = SubResource("GroundShape")
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 0.15, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/Wall1"]
+transform = Transform3D(0.1, 0, 0, 0, 2, 0, 0, 0, 0.15, 0, 0, 0)
+mesh = SubResource("GroundMesh")
+material_override = SubResource("WallMat")
+
+[node name="Wall2" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 1.5, 5)
+
+[node name="Col" type="CollisionShape3D" parent="Walls/Wall2"]
+shape = SubResource("GroundShape")
+transform = Transform3D(0.15, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/Wall2"]
+transform = Transform3D(0.15, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("GroundMesh")
+material_override = SubResource("WallMat")
+
+[node name="Wall3" type="StaticBody3D" parent="Walls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -12)
+
+[node name="Col" type="CollisionShape3D" parent="Walls/Wall3"]
+shape = SubResource("GroundShape")
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Mesh" type="MeshInstance3D" parent="Walls/Wall3"]
+transform = Transform3D(0.2, 0, 0, 0, 2, 0, 0, 0, 0.1, 0, 0, 0)
+mesh = SubResource("GroundMesh")
+material_override = SubResource("WallMat")
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+
+[node name="Packages" type="Node3D" parent="."]
+
+[node name="Package1" parent="Packages" instance=ExtResource("3_package")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5, 0.5, -5)
+package_id = "package_1"
+target_destination = "Hotel"
+
+[node name="Package2" parent="Packages" instance=ExtResource("3_package")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 0.5, -8)
+package_id = "package_2"
+target_destination = "Cafe"
+
+[node name="Package3" parent="Packages" instance=ExtResource("3_package")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0.5, 8)
+package_id = "package_3"
+target_destination = "Office"
+
+[node name="Destinations" type="Node3D" parent="."]
+
+[node name="Hotel" parent="Destinations" instance=ExtResource("4_dest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 0.15, -10)
+destination_id = "Hotel"
+
+[node name="Cafe" parent="Destinations" instance=ExtResource("4_dest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14, 0.15, 6)
+destination_id = "Cafe"
+
+[node name="Office" parent="Destinations" instance=ExtResource("4_dest")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 0.15, 14)
+destination_id = "Office"
+
+[node name="HUDLayer" parent="." instance=ExtResource("5_hud")]
