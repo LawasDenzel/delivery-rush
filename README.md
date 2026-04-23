@@ -1,11 +1,11 @@
 # Delivery Rush
 
-A first person game where you deliver packages before the timer runs out. Made in Godot 4.
+A first person game where you deliver packages before the timer runs out. Made in Godot.
 
 ## How to open
 
 1. Download and unzip the folder
-2. Open Godot 4
+2. Open Godot
 3. Click Import and find the project.godot file
 4. Press F5 to play
 
@@ -29,4 +29,3 @@ You get points for each delivery plus a bonus depending on how much time you had
 
 - The level is pretty basic, just some walls and an open area
 - No sounds yet
-- Made this as a school project so its not perfect
